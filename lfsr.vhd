@@ -86,16 +86,15 @@ architecture rtl of lfsr is
 
   -- -------- Helpers --------
   function bit_reverse(slv : std_logic_vector) return std_logic_vector is
-    variable r : std_logic_vector(slv'range);
+    variable reg : std_logic_vector(slv'range);
   begin
     for i in slv'range loop
-      r(i) := slv(slv'low + slv'high - i);
+      reg(i) := slv(slv'low + slv'high - i);
     end loop;
-    return r;
+    return reg;
   end;
 
   -- Precompute reversed polynomial for LSB-first path.
-  -- (We XOR this mask when feedback=1 in LSB-first mode.)
   constant POLY_LSBF : std_logic_vector(WIDTH_GENERIC-1 downto 0) :=
     bit_reverse(POLYNOMIAL_GENERIC);
 
